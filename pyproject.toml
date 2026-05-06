@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mfa"
+version = "0.1.0"
+description = "Meta-feature analysis pipeline for pairwise TabArena model comparisons (ICML 2026 workshop paper code)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "pyyaml",
+  "scipy",
+  "scikit-learn",
+  "statsmodels",
+  "tabarena",
+  "tqdm",
+]
+
+[project.optional-dependencies]
+notebooks = [
+  "matplotlib",
+  "seaborn",
+  "ipython",
+  "jupyterlab",
+  "nbconvert",
+  "python-dotenv",
+]
+predictive = [
+  "tabpfn",
+  "torch",
+  "xgboost",
+]
+pymfe = ["pymfe"]
+dev = ["pytest", "ruff"]
+all = ["mfa[notebooks,predictive,pymfe,dev]"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "src",
+  "../tabarena/tabarena",
+]
+testpaths = ["tests"]

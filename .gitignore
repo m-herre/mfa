@@ -1,0 +1,39 @@
+# Secrets
+.env
+
+# Virtual envs
+.venv/
+venv/
+
+# Build / packaging
+*.egg-info/
+build/
+dist/
+*.egg
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Pipeline cache (regenerable, often >100 MB)
+.mfa_cache/
+.mfa_cache_*/
+
+# Generated artifacts
+figures/
+logs/
+std.out
+notebooks/HTML/
+notebooks/.ipynb_checkpoints/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
